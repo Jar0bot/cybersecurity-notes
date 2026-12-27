@@ -33,3 +33,11 @@ Atakujący: Kali Linux (192.168.56.7)
 - Wpływ: pokazuje ryzyko reużycia haseł na innych systemach
 - Naprawa: polityka silnych haseł, MFA, zmiana algorytmu haszowania na SHA-512/bcrypt
 
+## 4. Samba - CVE-2007-2447 (unsername map script command injection)
+- Uslugoa: Samba smbd, porty 139/445
+- Podatnosc: CVE-2007-2447, wstrzykniecie komendy przez pole "username" w funkcji username map script
+- Metoda: Metasploit - exploit/multi/samba/usermap_script
+- Payload: cmd/unix/bind_perl (payload typu reverse nie zadzialal, przez problem z routingiem powrotnym)
+- Wynik: powloka root bez uwierzytelniania
+- Wplyw: pelne zdalne wykonanie kodu (RCE)
+- Napraa: aktualizacja Samby, wylaczenie "username map script" 
